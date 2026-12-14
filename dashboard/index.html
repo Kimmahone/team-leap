@@ -2123,6 +2123,7 @@ body.map-maxed.home-wide #home-side{display:none}
 /* 여기부터 씁니다 ↓ */
 
 /* ── 디자인팀 구역 끝 ── */
+@media screen and (min-width:721px){.main:has(> #view-news:not([hidden])) > .top-tools{position:static;flex-wrap:wrap;justify-content:flex-end;margin-bottom:16px}}
 </style>
 <style id="print-page-mode"></style>
 </head>
@@ -3701,7 +3702,7 @@ function collectionNotice(state,rows,now=Date.now()){
   const warn=delay||state.failed.length;
   const lead=delay?'자동 확인 지연 · 마지막 시도 '+state.day:
     state.failed.length?state.day+' 확인 지연 · '+state.failed.join(', ')+' 확인 불가. 확인된 자료만 표시합니다.':
-    state.day+' 공식 발표 목록 확인 완료 · '+(state.added?'신규 수록 '+state.added+'건':'추가 수록 없음');
+    state.day+' 공식 발표 목록 확인 완료'+(state.added?' · 신규 수록 '+state.added+'건':'');
   return '<div class="news-stale'+(warn?' news-stale-hard':'')+'"'+(warn?'':' style="background:var(--card);border-color:var(--line);color:var(--ink)"')+'><b>'+lead+'</b> · '+tail+'</div>';
 }
   function withinDays(pubDate,days){return inPeriod(pubDate,days);}
@@ -3877,7 +3878,7 @@ function collectionNotice(state,rows,now=Date.now()){
 
      ※ 배열 순서를 믿지 않고 «가장 큰 날짜»를 직접 찾습니다 —
         정렬이 흐트러져도 셈이 틀리지 않게. */
-  function newsStaleNote(){return collectionNotice({"day":"2026-12-14","lists":3,"checked":1,"excluded":1,"added":0,"failed":[]},NEWS_ALL);}
+  function newsStaleNote(){return collectionNotice({"day":"2026-12-14","lists":0,"checked":0,"excluded":0,"added":0,"failed":["교육부 목록","농림축산식품부 목록","보건복지부 목록"]},NEWS_ALL);}
   window.dashboardNewsExport = function () {
     return {days:newsDays, topic:newsTopic, items:filteredNewsItems()};
   };
